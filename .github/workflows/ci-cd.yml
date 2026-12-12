@@ -1,17 +1,32 @@
-name: Build and Push Docker Image
-
+name: Spring Boot CI and Push GHCR
 on:
   push:
-    branches: [ "main" ]
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
 
 permissions:
   contents: read
   packages: write
 
 jobs:
-  docker:
+  test:
     runs-on: ubuntu-latest
+    steps:
+      - name: Set up JDK 21
+        uses: actions/checkout@v4
+        with:
+          java-version: 21
+          distribution: temurin
+          cache: "gradle"
 
+      - name: Run gradle tests
+        run: chmod +x ./gradlew && ./gradlew test
+  
+  build-and-push:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
@@ -23,7 +38,7 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Build and push image
+      - name: Build and push Docker image
         uses: docker/build-push-action@v6
         with:
           context: .
