@@ -1,5 +1,5 @@
 # --- Stage 1: Build JAR ---
-FROM eclipse-temurin:21-jdk AS builder
+FROM eclipse-temurin:25-jdk AS builder
 WORKDIR /app
 
 COPY gradlew ./
@@ -11,7 +11,7 @@ COPY src src
 RUN ./gradlew bootJar --no-daemon
 
 # --- Stage 2: Runtime Image ---
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 
 COPY --from=builder /app/build/libs/*.jar app.jar
