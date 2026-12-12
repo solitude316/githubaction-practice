@@ -43,4 +43,4 @@ secrets.yml
 .git-hooks/
 node_modules
 /.kotlin/
-
+!gradle/wrapper/gradle-wrapper.jar
