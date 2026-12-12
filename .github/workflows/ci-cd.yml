@@ -21,7 +21,7 @@ jobs:
           cache: "gradle"
 
       - name: Run gradle tests
-        run: chmod +x ./gradlew && ./gradlew test
+        run: chmod +x ./gradle && ./gradle test
   
   build-and-push:
     needs: test
